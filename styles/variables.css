@@ -2,3 +2,74 @@
   Переменные для вашего проекта
   и их переопределение под различные устройства
 */
+
+:root {
+  /* Цвета светлой темы — тема по умолчанию */
+  --color-page-background: #fff1f7;
+  --color-text: #353430;
+  --color-heading: #353430;
+  --color-accent: #ff8dcb;
+  --color-text-on-accent: #353430;
+  --color-title: #ffc2e6;
+  --color-ui: #353430;
+  --color-ui-hover: rgb(53 52 48 / 40%);
+  --header-cover-image: url('../images/cover-image-light.png');
+  --rec-display: none;
+
+  /* Цвет не зависит от темы */
+  --color-footer-title-shadow: #ff0070;
+
+  /* Размеры для узких экранов (от 375px) */
+  --page-gutter: 10px;
+  --header-min-height: 668px;
+  --title-font-size: 116px;
+  --section-aside-width: 100%;
+  --theme-menu-offset: 65px;
+  --subtitle-width: 100%;
+  --subtitle-offset: 56px;
+  --content-offset: 40px;
+  --content-gap: 50px;
+  --gallery-gap: 10px;
+}
+
+/* Цвета тёмной темы, когда пользователь предпочитает тёмную схему */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-background: #000028;
+    --color-text: #f1b2ce;
+    --color-heading: #ff0070;
+    --color-accent: #ff0070;
+    --color-text-on-accent: #000028;
+    --color-title: #db00ff;
+    --color-ui: #ff0070;
+    --color-ui-hover: rgb(255 0 112 / 40%);
+    --header-cover-image: url('../images/cover-image-dark.png');
+    --rec-display: flex;
+  }
+}
+
+/* Планшеты */
+@media (width >= 768px) {
+  :root {
+    --page-gutter: 20px;
+    --header-min-height: 768px;
+    --title-font-size: clamp(120px, 15.5vw, 157px);
+    --section-aside-width: 236px;
+    --theme-menu-offset: 172px;
+    --subtitle-width: 50%;
+    --subtitle-offset: 163px;
+    --content-offset: 60px;
+    --content-gap: 80px;
+    --gallery-gap: 20px;
+  }
+}
+
+/* Компьютеры */
+@media (width >= 1024px) {
+  :root {
+    --section-aside-width: 315px;
+    --theme-menu-offset: 0px;
+    --subtitle-width: calc(50% - 1px);
+    --subtitle-offset: 115px;
+  }
+}

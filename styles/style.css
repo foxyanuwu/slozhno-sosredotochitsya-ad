@@ -1,5 +1,308 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-color: var(--color-page-background, #fff1f7);
+  color: var(--color-text, #353430);
+  font-family: 'IBM Plex mono', 'Courier New', monospace;
+  font-size: 18px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+/* Уголки по краям шапки и подвала */
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border: 0 solid var(--color-ui, #353430);
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset-block-start: var(--page-gutter, 10px);
+  inset-inline-end: var(--page-gutter, 10px);
+  border-block-start-width: 1px;
+  border-inline-end-width: 1px;
+}
+
+.decorated-zone::after {
+  inset-block-end: var(--page-gutter, 10px);
+  inset-inline-start: var(--page-gutter, 10px);
+  border-block-end-width: 1px;
+  border-inline-start-width: 1px;
+}
+
+/* Шапка */
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  block-size: 100vh;
+  min-block-size: var(--header-min-height, 668px);
+  padding: var(--page-gutter, 10px);
+  background: var(--header-cover-image) center / cover no-repeat;
+}
+
+.header__theme-menu {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: end;
+  margin-block-start: var(--theme-menu-offset, 65px);
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  padding: 3px 12px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--color-ui, #353430);
+  line-height: 1;
+  text-transform: lowercase;
+  cursor: pointer;
+  appearance: none;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--color-ui-hover, rgb(53 52 48 / 40%));
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-color: transparent;
+  border-block-end-color: var(--color-ui, #353430);
+}
+
+.header__theme-menu-button_active,
+.header__theme-menu-button_active:hover {
+  border-color: var(--color-ui, #353430);
+  cursor: default;
+}
+
+.header__rec {
+  display: var(--rec-display, none);
+  grid-area: 1 / 1;
+  align-items: center;
+  align-self: start;
+  justify-self: end;
+  gap: 10px;
+  block-size: 26px;
+  margin-inline-end: 9px;
+  color: var(--color-ui, #353430);
+}
+
+.header__rec::after {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--color-ui, #353430);
+  box-shadow: 0 0 6px 2px var(--color-ui, #353430);
+}
+
+.header__title,
+.footer__title {
+  color: var(--color-title, #ffc2e6);
+  font-size: var(--title-font-size, 116px);
+  font-weight: bold;
+  line-height: 0.825;
+}
+
+.header__title {
+  grid-row: 2;
+  text-shadow: 4px 4px 0 var(--color-accent, #ff8dcb);
+}
+
+.header__subtitle {
+  grid-row: 3;
+  align-self: end;
+  justify-self: end;
+  inline-size: var(--subtitle-width, 100%);
+  margin-block-end: var(--subtitle-offset, 56px);
+  background-color: var(--color-accent, #ff8dcb);
+  color: var(--color-text-on-accent, #353430);
+  font-weight: bold;
+}
+
+/* Основное содержимое */
+
+.content {
+  display: grid;
+  gap: var(--content-gap, 50px);
+  margin-block: var(--content-offset, 40px);
+  padding-inline: var(--page-gutter, 10px);
+}
+
+.section {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.section_type_gallery {
+  gap: var(--gallery-gap, 10px);
+}
+
+.section__title {
+  max-inline-size: var(--section-aside-width, 100%);
+  color: var(--color-heading, #353430);
+  font-size: inherit;
+  font-weight: bold;
+}
+
+.section__body {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.bar-title {
+  background-color: var(--color-accent, #ff8dcb);
+  color: var(--color-text-on-accent, #353430);
+  font-size: inherit;
+  font-weight: bold;
+}
+
+.article {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.tips {
+  display: grid;
+  gap: 20px;
+}
+
+.link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--color-accent, #ff8dcb);
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus {
+  outline: none;
+}
+
+.link:focus-visible {
+  outline: 1px solid var(--color-text, #353430);
+  outline-offset: 2px;
+}
+
+/* Галерея: на узких экранах картинки идут друг за другом */
+
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 142px 355px 237px 355px 237px;
+  grid-template-areas:
+    'sunset'
+    'ice-cream'
+    'tape'
+    'books'
+    'street';
+  gap: var(--gallery-gap, 10px);
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.gallery__image_type_sunset {
+  grid-area: sunset;
+}
+
+.gallery__image_type_ice-cream {
+  grid-area: ice-cream;
+}
+
+.gallery__image_type_tape {
+  grid-area: tape;
+}
+
+.gallery__image_type_books {
+  grid-area: books;
+}
+
+.gallery__image_type_street {
+  grid-area: street;
+}
+
+/* Подвал */
+
+.footer {
+  display: grid;
+  place-items: center;
+  block-size: 100vh;
+  min-block-size: var(--header-min-height, 668px);
+  padding: var(--page-gutter, 10px);
+}
+
+.footer__title {
+  text-shadow: 2px 2px 0 var(--color-footer-title-shadow, #ff0070);
+}
+
+/* Планшеты */
+
+@media (width >= 768px) {
+  .header__title {
+    justify-self: start;
+    margin-inline-start: calc(var(--page-gutter) * -1);
+  }
+
+  .section_type_aside {
+    grid-template-columns: var(--section-aside-width) minmax(0, 1fr);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 192px 230px 318px;
+    grid-template-areas:
+      'sunset sunset ice-cream'
+      'tape books ice-cream'
+      'tape street street';
+  }
+}
+
+/* Компьютеры */
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  .section__body_type_columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery {
+    grid-template-rows: 260px 315px 433px;
+  }
 }
